@@ -412,11 +412,11 @@
 
       try {
         const response = await fetch(
-          `${API_URL}/p/${encodeURIComponent(pid)}`,
+          `${API_URL}/p/${pid}`,
           {
             method: "GET",
-            headers: { "Accept": "application/json" },
-            signal: this.abortController.signal
+         //   headers: { "Accept": "application/json" },
+           // signal: this.abortController.signal
           }
         );
 
