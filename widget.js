@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_URL = "https://pastedb-rw62.onrender.com";
+  const API_URL = "https://pastedb.netlify.app/api";
 
   class PasteDBWidget extends HTMLElement {
     static get observedAttributes() {
