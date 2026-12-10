@@ -26,10 +26,17 @@
     }
 
     connectedCallback() {
-      this.render();
-      this.loadPaste();
-    }
+  // Set the default floating position
+  if (
+    this.mode === "floating" &&
+    !this.hasAttribute("position")
+  ) {
+    this.setAttribute("position", "bottom-right");
+  }
 
+  this.render();
+  this.loadPaste();
+}
     attributeChangedCallback(name, oldValue, newValue) {
       if (oldValue === newValue || !this.isConnected) return;
 
@@ -482,7 +489,9 @@
     }
   }
 
-  if (!customElements.get("pdb")) {
-    customElements.define("pdb", PasteDBWidget);
+    // Register the custom element
+  if (!customElements.get("pdb-widget")) {
+    customElements.define("pdb-widget", PasteDBWidget);
   }
+})();
 })();
