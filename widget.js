@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -493,5 +492,4 @@
   if (!customElements.get("pdb-widget")) {
     customElements.define("pdb-widget", PasteDBWidget);
   }
-})();
 })();
