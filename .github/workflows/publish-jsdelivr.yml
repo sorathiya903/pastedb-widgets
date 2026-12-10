@@ -1,0 +1,54 @@
+
+name: Publish to jsDelivr
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (example: 1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version. Use format like 1.0.0"
+            exit 1
+          fi
+
+          if git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "This version already exists."
+            exit 1
+          fi
+
+      - name: Create and push version tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag "$VERSION"
+          git push origin "$VERSION"
+
+      - name: Show CDN URL
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          echo "Published version:"
+          echo "https://cdn.jsdelivr.net/gh/sorathiya903/pastedb-elements@$VERSION/widget.js"
