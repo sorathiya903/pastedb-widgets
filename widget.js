@@ -260,7 +260,7 @@
     renderDetails(area) {
       const data = this.pasteData || {}; const pid = this.getAttr("pid", "");
       const words = this.contentText.trim() ? this.contentText.trim().split(/\s+/).length : 0;
-      const details = [["Paste ID", pid],["Characters", String(this.contentText.length)],["Words", String(words)],["Lines", String(this.contentText.split("\n").length))],["Language", data.language || data.lang || "Unknown"],["Visibility", data.visibility || "Public"]];
+      const details = [["Paste ID", pid],["Characters", String(this.contentText.length)],["Words", String(words)],["Lines", String(this.contentText.split("\n").length)],["Language", data.language || data.lang || "Unknown"],["Visibility", data.visibility || "Public"]];
       area.innerHTML = `<button class="details-back" type="button">← Back</button><div class="details-wrap"><div class="details">${details.map(([label, value]) => `<div class="detail-row"><span class="detail-label">${this.escapeHTML(label)}</span><span class="detail-value">${this.escapeHTML(value)}</span></div>`).join("")}</div></div>`;
       area.querySelector(".details-back").addEventListener("click", () => { this.view = "tools"; this.renderCurrentView(); });
     }
