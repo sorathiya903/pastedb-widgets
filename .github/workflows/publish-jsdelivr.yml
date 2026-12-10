@@ -51,4 +51,4 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           echo "Published version:"
-          echo "https://cdn.jsdelivr.net/gh/sorathiya903/pastedb-elements@$VERSION/widget.js"
+          echo "https://cdn.jsdelivr.net/gh/sorathiya903/pastedb-widgets@$VERSION/widget.js"
